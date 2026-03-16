@@ -1246,9 +1246,10 @@ DecoderResult<double, IndexType> BeamCKYParser<ScoreType, IndexType, NodeType>::
         auto weight_nue = std::get<2>(node_nue_weight);
         update_if_better(bestC[node], 0, weight_nue);
     }
-    
+
     for (IndexType j = 0; j <= seq_length; ++j) {
-        cout << "j=" << j << "\r" << flush;
+        if (is_verbose)
+            cout << "j=" << j << endl;
         
         hairpin_beam<0>(j, dfa);
         hairpin_beam<1>(j, dfa);
